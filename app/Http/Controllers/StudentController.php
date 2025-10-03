@@ -49,7 +49,7 @@ SendWelcomeEmail::dispatch($student);
     {
         $request->validate([
             'name' => 'required|string',
-            'email' => 'required|email|unique:students,email,' . $student->id,
+               'email' => 'required|email|unique:students,email,' . $student->id,
             'mobile' => 'required|string',
             'course' => 'required|string',
             'admission_date' => 'required|date',

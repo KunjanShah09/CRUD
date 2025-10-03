@@ -2,12 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use MongoDB\Laravel\Eloquent\Model;
 
 class Student extends Model
 {
-    use HasFactory;
+
 
     protected $fillable = [
         'name', 'email', 'mobile', 'course', 'admission_date', 'profile_photo'
