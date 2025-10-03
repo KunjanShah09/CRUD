@@ -69,4 +69,13 @@ class StudentController extends Controller
 
         return redirect()->route('students.index')->with('success', 'Student updated successfully!');
     }
+        public function destroy(Student $student)
+    {
+        if ($student->profile_photo) {
+            Storage::disk('public')->delete($student->profile_photo);
+        }
+        $student->delete();
+
+        return redirect()->route('students.index')->with('success', 'Student deleted successfully!');
+    }
 }
