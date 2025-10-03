@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Jobs\SendWelcomeEmail;
 
 use Illuminate\Http\Request;
 use App\Models\Student;
@@ -35,8 +36,8 @@ class StudentController extends Controller
             $data['profile_photo'] = $request->file('profile_photo')->store('profile_photos', 'public');
         }
 
-        Student::create($data);
-
+       $student= Student::create($data);
+SendWelcomeEmail::dispatch($student);
         return redirect()->route('students.index')->with('success', 'Student added successfully!');
     }
      public function edit(Student $student)
