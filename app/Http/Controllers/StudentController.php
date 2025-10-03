@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\Student;
+use Illuminate\Support\Facades\Storage;
+
+class StudentController extends Controller
+{
+    public function index()
+    {
+        $students = Student::all();
+        return view('students.index', compact('students'));
+    }
+
+    public function create()
+    {
+        return view('students.create');
+    }
+     public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|string',
+            'email' => 'required|email|unique:students,email',
+            'mobile' => 'required|string',
+            'course' => 'required|string',
+            'admission_date' => 'required|date',
+            'profile_photo' => 'nullable|image|max:2048'
+        ]);
+
+        $data = $request->all();
+
+        if ($request->hasFile('profile_photo')) {
+            $data['profile_photo'] = $request->file('profile_photo')->store('profile_photos', 'public');
+        }
+
+        Student::create($data);
+
+        return redirect()->route('students.index')->with('success', 'Student added successfully!');
+    }
+}
