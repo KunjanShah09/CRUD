@@ -126,6 +126,11 @@ return [
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
         ],
+        'student_csv' => [
+        'driver' => 'single',
+        'path' => storage_path('logs/student_csv.log'), // default file, we'll override dynamically
+        'level' => 'info',
+    ],
     ],
 
 ];
