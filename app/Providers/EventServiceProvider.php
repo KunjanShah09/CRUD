@@ -18,6 +18,12 @@ class EventServiceProvider extends ServiceProvider
         Registered::class => [
             SendEmailVerificationNotification::class,
         ],
+     \App\Events\StudentCreated::class => [
+        \App\Listeners\SendStudentNotification::class,
+    ],
+   \App\Events\StudentCsvProcessed::class => [
+    \App\Listeners\HandleStudentCsvProcessed::class,
+],
     ];
 
     /**

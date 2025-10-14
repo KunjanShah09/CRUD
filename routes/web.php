@@ -1,8 +1,8 @@
 <?php
-
+use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StudentController;
-
+use App\Http\Controllers\StudentFullController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -14,8 +14,14 @@ use App\Http\Controllers\StudentController;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/',[StudentFullController::class,'index'])->name('index');
 Route::resource('students', StudentController::class);
+Route::resource('students_full', StudentFullController::class);
+
+
+Route::post('/students_full/upload-csv', [StudentFullController::class, 'upload'])
+    ->name('students_full.uploadCsv');
+
+
+Route::get('/notifications/fetch', [NotificationController::class, 'fetchNotifications']);
 
