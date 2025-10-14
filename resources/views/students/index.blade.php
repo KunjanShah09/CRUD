@@ -24,9 +24,9 @@
             </tr>
         </thead>
         <tbody>
-            @forelse($students as $student)
+            @forelse($students as $index=>$student)
                 <tr>
-                    <td>{{ $student->id }}</td>
+                    <td>{{ $index+1 }}</td>
                     <td>
                         @if($student->profile_photo)
                             <img src="{{ asset('storage/'.$student->profile_photo) }}" width="60">
